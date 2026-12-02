@@ -8,32 +8,37 @@
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --orange:#f7931e; --orange-d:#f26b1d; --teal:#173f45; --dark:#14353b;
-  --text:#5d6470; --cream:#fdf6e6; --pink:#f8ecec; --blue:#4fc3e8;
+  /* Hiking Tails brand — taken from the van livery */
+  --orange:#3f4733; --orange-d:#2b3122; --teal:#2b3122; --dark:#1c2016;
+  --text:#555a4d; --cream:#f4f2ea; --pink:#e9ebe0; --blue:#8f9a78;
+  --khaki:#a8a37f; --sage:#6f7a5c;
   --radius:999px; --max:1180px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Jost',sans-serif;color:var(--text);background:#fff;line-height:1.6;overflow-x:hidden}
 img{display:block;max-width:100%}
+::selection{background:#3f4733;color:#fff}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-h1,h2,h3{color:var(--dark);font-weight:500;line-height:1.15}
+h1,h2,h3,h4{color:var(--dark);font-family:'Josefin Sans',sans-serif;font-weight:600;line-height:1.15;letter-spacing:.3px}
 .accent{color:var(--orange)}
 .underline{position:relative;display:inline-block}
 .underline::after{content:"";position:absolute;left:0;bottom:-6px;width:56px;height:3px;background:var(--orange);border-radius:3px}
-.img-fallback{background:linear-gradient(135deg,#f9c98a,#f7931e)}
+.img-fallback{background:linear-gradient(135deg,#8f9a78,#3f4733)}
 
 /* paw pattern */
-.paws{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23e9dcc4' fill-opacity='.55'%3E%3Cg transform='translate(20 20) rotate(-20)'%3E%3Cellipse cx='12' cy='18' rx='8' ry='7'/%3E%3Ccircle cx='3' cy='8' r='3.2'/%3E%3Ccircle cx='9' cy='3' r='3.2'/%3E%3Ccircle cx='16' cy='3' r='3.2'/%3E%3Ccircle cx='22' cy='8' r='3.2'/%3E%3C/g%3E%3Cg transform='translate(100 90) rotate(25)'%3E%3Cellipse cx='12' cy='18' rx='8' ry='7'/%3E%3Ccircle cx='3' cy='8' r='3.2'/%3E%3Ccircle cx='9' cy='3' r='3.2'/%3E%3Ccircle cx='16' cy='3' r='3.2'/%3E%3Ccircle cx='22' cy='8' r='3.2'/%3E%3C/g%3E%3Cpath d='M95 25h28' stroke='%23e9dcc4' stroke-opacity='.8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='93' cy='22' r='4'/%3E%3Ccircle cx='93' cy='29' r='4'/%3E%3Ccircle cx='125' cy='22' r='4'/%3E%3Ccircle cx='125' cy='29' r='4'/%3E%3Cpath d='M25 125h28' stroke='%23e9dcc4' stroke-opacity='.8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='122' r='4'/%3E%3Ccircle cx='23' cy='129' r='4'/%3E%3Ccircle cx='55' cy='122' r='4'/%3E%3Ccircle cx='55' cy='129' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+.paws{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23cfd1c0' fill-opacity='.55'%3E%3Cg transform='translate(20 20) rotate(-20)'%3E%3Cellipse cx='12' cy='18' rx='8' ry='7'/%3E%3Ccircle cx='3' cy='8' r='3.2'/%3E%3Ccircle cx='9' cy='3' r='3.2'/%3E%3Ccircle cx='16' cy='3' r='3.2'/%3E%3Ccircle cx='22' cy='8' r='3.2'/%3E%3C/g%3E%3Cg transform='translate(100 90) rotate(25)'%3E%3Cellipse cx='12' cy='18' rx='8' ry='7'/%3E%3Ccircle cx='3' cy='8' r='3.2'/%3E%3Ccircle cx='9' cy='3' r='3.2'/%3E%3Ccircle cx='16' cy='3' r='3.2'/%3E%3Ccircle cx='22' cy='8' r='3.2'/%3E%3C/g%3E%3Cpath d='M95 25h28' stroke='%23cfd1c0' stroke-opacity='.8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='93' cy='22' r='4'/%3E%3Ccircle cx='93' cy='29' r='4'/%3E%3Ccircle cx='125' cy='22' r='4'/%3E%3Ccircle cx='125' cy='29' r='4'/%3E%3Cpath d='M25 125h28' stroke='%23cfd1c0' stroke-opacity='.8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='122' r='4'/%3E%3Ccircle cx='23' cy='129' r='4'/%3E%3Ccircle cx='55' cy='122' r='4'/%3E%3Ccircle cx='55' cy='129' r='4'/%3E%3C/g%3E%3C/svg%3E")}
 .deco-paw{position:absolute;width:44px;opacity:.35;pointer-events:none}
 
+.camo{background-color:#3f4733;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'%3E%3Cpath fill='%232b3122' d='M10 20c20-15 50-5 55 15s-20 30-40 25S-5 35 10 20zM120 5c25 0 40 20 30 35s-40 15-50 0 0-35 20-35zM190 70c20-10 50 0 45 25s-35 30-50 15-15-30 5-40zM40 100c25-5 45 15 35 35s-45 20-55 5 0-35 20-40z'/%3E%3Cpath fill='%235a6447' d='M70 55c15-10 40-5 40 12s-25 25-40 18-15-22 0-30zM160 115c20-5 35 10 28 25s-35 15-42 3 0-24 14-28zM205 15c12-8 30 0 28 14s-22 18-32 8-6-16 4-22zM0 140c12-5 25 5 20 15H0z'/%3E%3Cpath fill='%237b8463' d='M95 110c10-6 25 0 22 10s-18 12-25 5-5-11 3-15zM150 50c8-4 20 2 17 10s-15 9-20 3-3-10 3-13zM20 70c8-4 18 2 15 9s-13 8-17 2-4-8 2-11z'/%3E%3C/svg%3E")}
+
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;padding:11px 24px;border-radius:var(--radius);font-weight:500;font-size:15px;transition:.25s;cursor:pointer;border:1.5px solid transparent;font-family:inherit}
-.btn-orange{background:var(--orange);color:#fff;box-shadow:0 8px 20px -8px rgba(247,147,30,.7)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:var(--radius);font-weight:500;font-size:15px;letter-spacing:.3px;transition:.25s;cursor:pointer;border:1.5px solid transparent;font-family:inherit}
+.btn-orange{background:var(--orange);color:#fff;box-shadow:0 8px 20px -8px rgba(43,49,34,.55)}
 .btn-orange:hover{background:var(--orange-d);transform:translateY(-2px)}
 .btn-outline{border-color:var(--orange);color:var(--dark);background:#fff}
 .btn-outline:hover{background:var(--orange);color:#fff}
@@ -64,8 +69,8 @@ header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 18px rg
 .hero p{max-width:470px;margin:16px 0 34px;font-size:15px}
 .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
 .hero-img{position:relative;justify-self:end;width:min(520px,100%);aspect-ratio:1/1.05}
-.blob-teal{position:absolute;inset:6% 0 0 0;background:var(--teal);border-radius:58% 42% 50% 50% / 46% 48% 52% 54%}
-.hero-img .photo{position:absolute;inset:6% 0 0 0;border-radius:58% 42% 50% 50% / 46% 48% 52% 54%;overflow:hidden}
+.blob-teal{position:absolute;inset:6% 0 0 0;background-color:var(--teal);border-radius:58% 42% 50% 50% / 46% 48% 52% 54%}
+.hero-img .photo{position:absolute;inset:11% 5% 5% 5%;border-radius:58% 42% 50% 50% / 46% 48% 52% 54%;overflow:hidden}
 .hero-img .photo img{width:100%;height:100%;object-fit:cover}
 .hero-tag{position:absolute;left:-30px;bottom:60px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px -10px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font-size:14px;color:var(--dark);font-weight:500}
 .hero-tag i{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff;font-style:normal;font-size:20px}
@@ -114,7 +119,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 18px rg
 .about .split{padding:100px 0}
 .eyebrow{color:var(--orange);font-size:14px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px;display:block}
 .about-img{position:relative;width:min(460px,100%);aspect-ratio:1/1.05;justify-self:end}
-.about-img .bg{position:absolute;inset:0;background:var(--blue);border-radius:55% 45% 40% 60% / 45% 55% 45% 55%}
+.about-img .bg{position:absolute;inset:-14px;background:var(--khaki);border-radius:55% 45% 40% 60% / 45% 55% 45% 55%}
 .about-img .photo{position:absolute;inset:0;border-radius:55% 45% 40% 60% / 45% 55% 45% 55%;overflow:hidden}
 .about-img .photo img{width:100%;height:100%;object-fit:cover}
 .movie{position:absolute;left:12%;bottom:6%;width:170px;height:170px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;color:var(--dark);padding:20px;box-shadow:0 14px 30px -12px rgba(0,0,0,.3)}
@@ -154,7 +159,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 18px rg
 
 .orbit .av{display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px}
 .orbit .av.on{transform:scale(1.25);box-shadow:0 0 0 3px var(--orange)}
-.main-in{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#f7931e,#f26b1d);display:grid;place-items:center;color:#fff;font-size:52px;font-weight:600;letter-spacing:1px;transition:.3s}
+.main-in{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#3f4733,#2b3122);display:grid;place-items:center;color:#fff;font-size:52px;font-weight:600;letter-spacing:1px;transition:.3s}
 .quote-wrap{max-width:700px;margin:0 auto}
 .quote{font-size:17px;line-height:1.7;min-height:110px;transition:opacity .3s}
 .quote::before{content:"\201C";display:block;font-size:56px;line-height:.6;color:var(--orange);font-family:Georgia,serif;margin-bottom:10px}
@@ -166,8 +171,9 @@ header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 18px rg
 .all-reviews{display:inline-block;margin-top:18px;color:var(--orange);font-weight:500;font-size:15px}
 
 /* cta */
-.cta{position:relative;margin:70px auto 30px;background:linear-gradient(90deg,#f26b1d,#f7931e 55%,#fbb41f);border-radius:12px;padding:30px 30px 30px 260px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;min-height:130px;justify-content:center;overflow:visible}
-.cta .paws-layer{position:absolute;inset:0;border-radius:12px;opacity:.18;filter:brightness(0) invert(1)}
+.cta{position:relative;margin:70px auto 30px;border-radius:12px;padding:30px 30px 30px 260px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;min-height:130px;justify-content:center;overflow:visible}
+.cta .paws-layer{display:none}
+.cta h3{text-shadow:0 2px 8px rgba(0,0,0,.4)}
 .cta h3{color:#fff;font-weight:400;font-size:20px;margin-bottom:14px;position:relative}
 .cta .btn{background:#fff;color:var(--dark);font-size:13px;padding:9px 22px;position:relative}
 .cta .person{position:absolute;left:90px;bottom:0;width:150px;height:190px;border-radius:80px 80px 0 0;overflow:hidden}
@@ -179,7 +185,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 18px rg
 .pill i{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal}
 .pill i svg{width:16px;height:16px}
 .pill a:hover{color:var(--orange)}
-.p1{background:#e5f4ec}.p2{background:#fbeaea}.p3{background:#fdf1e2}.p4{background:#e8f1fb}
+.p1{background:#e9ebe0}.p2{background:#efeee6}.p3{background:#e9ebe0}.p4{background:#efeee6}
 
 /* footer */
 footer{border-top:1px solid #f0f0f0;padding:60px 0 20px}
@@ -194,7 +200,7 @@ footer{border-top:1px solid #f0f0f0;padding:60px 0 20px}
 .copy{text-align:center;font-size:13px;border-top:1px solid #f0f0f0;margin-top:30px;padding-top:18px}
 
 /* chat widget */
-.chat-fab{position:fixed;right:22px;bottom:22px;z-index:100;width:62px;height:62px;border-radius:50%;border:0;background:var(--orange);color:#fff;cursor:pointer;box-shadow:0 12px 28px -8px rgba(242,107,29,.7);display:grid;place-items:center;transition:.25s}
+.chat-fab{position:fixed;right:22px;bottom:22px;z-index:100;width:62px;height:62px;border-radius:50%;border:0;background:var(--orange);color:#fff;cursor:pointer;box-shadow:0 12px 28px -8px rgba(43,49,34,.6);display:grid;place-items:center;transition:.25s}
 .chat-fab:hover{transform:scale(1.06);background:var(--orange-d)}
 .chat-fab svg{width:30px;height:30px}
 .chat-fab .dot{position:absolute;top:6px;right:6px;width:13px;height:13px;border-radius:50%;background:#2ecc71;border:2px solid #fff}
@@ -291,7 +297,7 @@ footer{border-top:1px solid #f0f0f0;padding:60px 0 20px}
     <div class="reveal">
       <span class="hero-eyebrow">Introducing Hiking Tails.</span>
       <h1>
-        <svg class="spark" viewBox="0 0 40 40" fill="none" stroke="#f7931e" stroke-width="3" stroke-linecap="round"><path d="M20 4v10M6 12l8 7M2 28h10"/></svg>
+        <svg class="spark" viewBox="0 0 40 40" fill="none" stroke="#3f4733" stroke-width="3" stroke-linecap="round"><path d="M20 4v10M6 12l8 7M2 28h10"/></svg>
         Aberdeen's Premier<br>Dog Walking <span class="accent">Service.</span>
       </h1>
       <p class="hero-sub">Elevating Dog Company 🐾</p>
@@ -304,7 +310,7 @@ footer{border-top:1px solid #f0f0f0;padding:60px 0 20px}
       </div>
     </div>
     <div class="hero-img reveal">
-      <div class="blob-teal"></div>
+      <div class="blob-teal camo"></div>
       <div class="photo"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1000&q=80" alt="Happy dog ready for a walk"></div>
       <div class="hero-tag"><i>🐾</i>"Happy owner &amp;<br>happy dogs" — Lesley G.</div>
     </div>
@@ -329,10 +335,10 @@ footer{border-top:1px solid #f0f0f0;padding:60px 0 20px}
 
 <!-- STATS -->
 <div class="wrap stats reveal">
-  <div class="stat"><div class="ic" style="background:#7cc4f2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>30–60</b><span>Minute walks</span></div></div>
-  <div class="stat"><div class="ic" style="background:#f2552c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/></svg></div><div><b>1:1</b><span>Solo walk option</span></div></div>
-  <div class="stat"><div class="ic" style="background:#fbbd2e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b>7</b><span>Days a week</span></div></div>
-  <div class="stat"><div class="ic" style="background:#4fd1d9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><b>100%</b><span>Leashed &amp; safe</span></div></div>
+  <div class="stat"><div class="ic" style="background:#6f7a5c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>30–60</b><span>Minute walks</span></div></div>
+  <div class="stat"><div class="ic" style="background:#3f4733"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/></svg></div><div><b>1:1</b><span>Solo walk option</span></div></div>
+  <div class="stat"><div class="ic" style="background:#a8a37f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b>7</b><span>Days a week</span></div></div>
+  <div class="stat"><div class="ic" style="background:#1c2016"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><b>100%</b><span>Leashed &amp; safe</span></div></div>
 </div>
 
 <!-- HOW TO CARE -->
@@ -367,7 +373,7 @@ footer{border-top:1px solid #f0f0f0;padding:60px 0 20px}
     </div>
     <div class="about-img reveal">
       <div class="bg"></div>
-      <div class="photo"><img src="https://images.unsplash.com/photo-1477884213360-7e9d7dcc1e48?auto=format&fit=crop&w=900&q=80" alt="Dog on an adventure"></div>
+      <div class="photo"><img src="images/hiking-tails-van.jpg" alt="Hiking Tails walker with a Rottweiler beside the branded Hiking Tails van" style="object-position:30% 50%"></div>
       <div class="movie">Play the movie<br>and see how<br>we walk!
         <button aria-label="Play video"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></button>
       </div>
@@ -429,18 +435,18 @@ footer{border-top:1px solid #f0f0f0;padding:60px 0 20px}
 
 <!-- CTA -->
 <div class="wrap">
-  <div class="cta reveal">
+  <div class="cta camo reveal">
     <div class="paws-layer paws"></div>
     <div class="person"><img src="https://images.unsplash.com/photo-1525253086316-d0c936c814f8?auto=format&fit=crop&w=400&q=80" alt="Happy dog"></div>
-    <h3>Let's Start Walking Your Little Ones...</h3>
+    <h3>Group &amp; Solo Walks · Elevating Dog Company</h3>
     <a href="mailto:hikingtails23@gmail.com?subject=Booking%20a%20walk" class="btn">Book A Walk</a>
   </div>
 
   <div class="pills" id="contact">
-    <div class="pill p1"><i><svg viewBox="0 0 24 24" fill="none" stroke="#2f9e63" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></i>Same-week booking,<br>flexible schedules</div>
-    <div class="pill p2"><i><svg viewBox="0 0 24 24" fill="none" stroke="#e05656" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i>Serving Aberdeen<br>&amp; nearby trails</div>
-    <div class="pill p3"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f7931e" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 2.7-1.8 3.4a16 16 0 0 0 6 6l3.4-1.8 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><a href="tel:+447562432809">Call us<br>+44 7562 432809</a></div>
-    <div class="pill p4"><i><svg viewBox="0 0 24 24" fill="none" stroke="#3b82c4" stroke-width="2"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4.5A8 8 0 1 1 21 12z"/></svg></i><a href="mailto:hikingtails23@gmail.com">Email us<br>hikingtails23@gmail.com</a></div>
+    <div class="pill p1"><i><svg viewBox="0 0 24 24" fill="none" stroke="#3f4733" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></i>Same-week booking,<br>flexible schedules</div>
+    <div class="pill p2"><i><svg viewBox="0 0 24 24" fill="none" stroke="#3f4733" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i>Serving Aberdeen<br>&amp; nearby trails</div>
+    <div class="pill p3"><i><svg viewBox="0 0 24 24" fill="none" stroke="#3f4733" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 2.7-1.8 3.4a16 16 0 0 0 6 6l3.4-1.8 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><a href="tel:+447562432809">Call us<br>+44 7562 432809</a></div>
+    <div class="pill p4"><i><svg viewBox="0 0 24 24" fill="none" stroke="#3f4733" stroke-width="2"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4.5A8 8 0 1 1 21 12z"/></svg></i><a href="mailto:hikingtails23@gmail.com">Email us<br>hikingtails23@gmail.com</a></div>
   </div>
 </div>
 
@@ -589,7 +595,7 @@ document.querySelectorAll('.cat').forEach(function(c){
 });
 // testimonials (real Facebook recommendations)
 var REVIEWS=[["Meg Mary", "March 2025", "I cannot fault Hiking Tails at all. They are always quick to reply and are amazing at what they do. Mila has loved her time walking with Sam, she is amazing! 10/10, recommend to anyone looking for a safe and experienced dog walking service!"], ["Grant Clark", "November 2024", "My Frenchie Odin has been with Alana for a weekly dog walk almost a year now and I can't recommend the service highly enough. Not only is it a godsend to get a relaxed dog back after a long walk but Alana goes the extra mile with Odin to try to integrate him with the pack which has without doubt made him more comfortable with other dogs. Odin is highly excitable but none more so when he hears Alana at the door 😂 Thank you Hiking Tails!"], ["Molly Anna Warwick", "September 2024", "Having just got our first puppy we really wanted to make sure we found someone that we were comfortable with, and that we'd know would love our Abby as much as we do and we've definitely found that 🥰 Alana also takes the time to update me on how Abby has been for each of her walks, along with photos and voice messages which is fantastic and so lovely to receive whilst I'm at work! Couldn't recommend enough!"], ["Denise Milne", "February 2025", "My Milo has been with Alana for almost a month now and it's been the best move I ever made for my boy, he's a changed boy for sure. I would be lost without Hiking Tails Dog Walking Service. From the first meet until now nothing is a problem for Alana when it comes to helping me out with Milo. He is one happy boy playing with his new friends 🐾"], ["Amy Ogungbemi", "Facebook", "My dog Ife loves going for walks with Alana at Hiking Tails and her doggy friends. Ife is so happy when she sees Alana. I love seeing the photos and videos of the dogs on their walks. Would recommend!"], ["Lesley Gordon", "November 2024", "I have 2 dogs that Alana takes out twice a week. She is very reliable and also helpful if I need to add extra days some weeks or change days to help me out. Happy owner & happy dogs 🐕"], ["Stephanie Grant", "Facebook", "Not been with these guys long, but our dogs are so happy, the team are great, definitely recommend!"]];
-var POS=[["left:2%;top:8%", 42], ["left:18%;top:24%", 34], ["left:9%;top:58%", 40], ["left:20%;top:82%", 36], ["right:2%;top:4%", 44], ["right:20%;top:28%", 40], ["right:10%;top:60%", 36]], COLORS=["#f7931e", "#173f45", "#4fc3e8", "#f2552c", "#2f9e63", "#fbbd2e", "#8e6cd8"], cur=0, rTimer;
+var POS=[["left:2%;top:8%", 42], ["left:18%;top:24%", 34], ["left:9%;top:58%", 40], ["left:20%;top:82%", 36], ["right:2%;top:4%", 44], ["right:20%;top:28%", 40], ["right:10%;top:60%", 36]], COLORS=["#3f4733", "#173f45", "#4fc3e8", "#3f4733", "#3f4733", "#a8a37f", "#8e6cd8"], cur=0, rTimer;
 function initials(n){return n.split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase();}
 (function(){
   var orbit=document.getElementById('orbit'),dots=document.getElementById('dots');
@@ -607,7 +613,7 @@ function showReview(i,user){
   setTimeout(function(){q.textContent=r[2];q.style.opacity=1},200);
   document.getElementById('who').textContent=r[0];
   document.getElementById('when').textContent='Recommends Hiking Tails'+(r[1]!=='Facebook'?' · '+r[1]:'');
-  var m=document.getElementById('mainAv');m.textContent=initials(r[0]);m.style.background='linear-gradient(135deg,'+COLORS[cur]+',#f26b1d)';
+  var m=document.getElementById('mainAv');m.textContent=initials(r[0]);m.style.background='linear-gradient(135deg,'+COLORS[cur]+',#1c2016)';
   document.querySelectorAll('.orbit .av').forEach(function(a,k){a.classList.toggle('on',k===cur)});
   document.querySelectorAll('#dots button').forEach(function(d,k){d.classList.toggle('on',k===cur)});
   clearInterval(rTimer);rTimer=setInterval(function(){showReview(cur+1)},8000);
