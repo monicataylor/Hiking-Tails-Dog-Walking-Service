@@ -806,16 +806,19 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
       body=document.getElementById('chatBody'),form=document.getElementById('chatForm'),input=document.getElementById('chatInput'),
       send=document.getElementById('chatSend'),chips=document.getElementById('chatChips'),history=[],busy=false,greeted=false;
   var FAQ=[
-    [/christmas|xmas|holiday|festive|new year|boxing|december/i,"Yes! 🎄 Holiday bookings are open: Christmas walks (24–26 Dec), holiday pet sitting while you're away, festive pack walks and New Year walks. Spaces are limited, so call or text +44 7562 432809 or use the booking form to secure your dates."],
-    [/sit|away|travel|holiday care/i,"Our holiday pet sitting covers feeding, walks and company while you're away, with photo updates. Send us your dates via the form or call +44 7562 432809."],
-    [/price|cost|how much|rate|fee|charge/i,"Prices depend on the service and your dates. Get in touch with your festive dates and we'll send you a quote: +44 7562 432809 or hikingtails23@gmail.com."],
-    [/book|schedule|sign up|start|meet/i,"Easy! Fill in the booking form on this page, call or text +44 7562 432809, or email hikingtails23@gmail.com. New dogs start with a free meet & greet."],
-    [/firework|nervous|scared|anxious/i,"For nervous dogs we can book a calm, tiring walk earlier on New Year's Eve, before the fireworks usually start."],
-    [/area|where|location|near|city/i,"We're based in Aberdeen and walk local trails. Get in touch to confirm we cover your area: +44 7562 432809."],
-    [/service|offer|walk|hike|trail|group|solo/i,"We offer solo walks, group pack walks, trail hikes, puppy visits and pet sitting, plus festive walks and holiday pet sitting this Christmas. Every walk comes with photo updates!"],
+    [/christmas|xmas|holiday|festive|new year|boxing|december/i,"Yes! 🎄 Holiday bookings are open: Christmas walks (24–26 Dec), holiday pet sitting while you're away, festive pack walks all December and New Year walks. Festive spaces are limited, so it's best to send your dates through the booking form on this page early."],
+    [/sit|away|travel|holiday care/i,"Our holiday pet sitting covers feeding, walks and company while you're away, with photo updates so you know your dog is happy. Just add your dates in the booking form on this page."],
+    [/price|cost|how much|rate|fee|charge|quote/i,"Prices depend on the service, your dog and your dates. Send your details through the booking form on this page and you'll get a quote tailored to you."],
+    [/book|schedule|sign up|start|meet|reserve/i,"Easy! Scroll to the booking form on this page, pick the service, add your dog's details and the dates you need. New dogs start with a free meet & greet."],
+    [/contact|phone|call|number|email|text|whatsapp|reach/i,"The quickest way to reach Hiking Tails is the booking form on this page. Add your question there and the team will get back to you."],
+    [/firework|nervous|scared|anxious/i,"For dogs nervous of fireworks, a calm, tiring walk earlier on New Year's Eve, before the fireworks usually start, helps many dogs settle in the evening."],
+    [/area|where|location|near|city|aberdeen/i,"Hiking Tails is based in Aberdeen and walks local woods, fields and trails. Add your area in the booking form and the team will confirm it's covered."],
+    [/update|photo|video|picture/i,"Yes, you get updates with photos, videos and voice notes, so you can see your dog having a great time."],
+    [/puppy|senior|old dog|young/i,"Yes! Puppy and senior visits are short, gentle drop-ins with toilet breaks, play, fresh water and plenty of cuddles."],
+    [/service|offer|walk|hike|trail|group|solo/i,"We offer solo walks, group pack walks, trail hikes, puppy visits and pet sitting, plus Christmas walks, holiday pet sitting and New Year walks this festive season. Every walk comes with updates!"],
     [/emergency|sick|hurt|injur|vet/i,"If your dog is sick or hurt, please contact your vet or an emergency animal hospital right away."]
   ];
-  function faq(q){for(var i=0;i<FAQ.length;i++)if(FAQ[i][0].test(q))return FAQ[i][1];return "Great question! Our team will be happy to help. Call +44 7562 432809 or email hikingtails23@gmail.com.";}
+  function faq(q){for(var i=0;i<FAQ.length;i++)if(FAQ[i][0].test(q))return FAQ[i][1];return "Great question! You can ask me about our festive walks, holiday pet sitting, services or how booking works. For anything specific to your dog, add it to the booking form on this page.";}
   function add(role,t){var d=document.createElement('div');d.className='msg '+(role==='user'?'user':'bot');d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;}
   function typing(on){var t=document.getElementById('typing');if(on&&!t){t=document.createElement('div');t.id='typing';t.className='msg bot typing';t.innerHTML='<span></span><span></span><span></span>';body.appendChild(t);body.scrollTop=body.scrollHeight;}if(!on&&t)t.remove();}
   function open(){box.classList.add('open');hint.style.display='none';if(!greeted){greeted=true;add('bot',"Hi there! 🎄🐾 I'm Trail, the Hiking Tails assistant. Ask me about Christmas walks, holiday pet sitting or booking. I'm here 24/7!");}if(innerWidth>640)setTimeout(function(){input.focus()},100);}
