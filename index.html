@@ -231,7 +231,7 @@ header{position:sticky;top:0;z-index:60;background:#fff;box-shadow:0 2px 18px rg
 .c-pol img{width:74px;height:74px;object-fit:cover;border:4px solid #fff;border-radius:4px;transform:rotate(-4deg)}
 .c-pol img:nth-child(2){transform:rotate(3deg)}
 .c-pol img:nth-child(3){transform:rotate(-2deg)}
-.form{background:#fff;padding:clamp(26px,4vw,42px);display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.form{scroll-margin-top:84px;background:#fff;padding:clamp(26px,4vw,42px);display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
 .form .full{grid-column:1/-1}
 .field label{display:block;font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:var(--stone);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;outline:none;transition:.2s;-webkit-appearance:none;appearance:none}
@@ -257,6 +257,29 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 0 24px}
 .soc a:hover{background:var(--red)}
 .soc svg{width:16px;height:16px;color:#fff}
 .copy{text-align:center;font-size:13px;border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px}
+
+/* booking pop-up */
+.bk{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,18,12,.6);backdrop-filter:blur(3px)}
+.bk.on{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.bk-panel{width:min(640px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;background:#fff;border-radius:24px;box-shadow:0 40px 80px -20px rgba(0,0,0,.5);animation:up .3s ease;overscroll-behavior:contain}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.bk-head{position:sticky;top:0;z-index:2;color:#fff;padding:22px 60px 20px 26px;border-radius:24px 24px 0 0}
+.bk-head::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(126,28,32,.85),rgba(28,32,22,.85))}
+.bk-head>*{position:relative}
+.bk-head h3{color:#fff;font-size:clamp(20px,3vw,25px);margin-bottom:4px}
+.bk-head p{font-size:14px;opacity:.9}
+.bk-x{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.bk-x:hover{background:rgba(255,255,255,.32)}
+.bk-panel .form{box-shadow:none;border-radius:0 0 24px 24px}
+.form-slot-note{display:none}
+body.bk-open{overflow:hidden}
+@media (max-width:640px){
+  .bk{padding:0;align-items:flex-end}
+  .bk-panel{width:100%;max-height:92dvh;border-radius:22px 22px 0 0;animation:sheet .3s ease}
+  .bk-head{border-radius:22px 22px 0 0;padding:20px 58px 18px 20px}
+  @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+}
 
 /* chat */
 .chat-fab{position:fixed;right:20px;bottom:20px;z-index:100;width:60px;height:60px;border-radius:50%;border:0;background:var(--green);color:#fff;cursor:pointer;box-shadow:0 12px 28px -8px rgba(43,49,34,.7);display:grid;place-items:center;transition:.25s}
@@ -357,6 +380,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 0 24px}
   .yr-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .yr-card:last-child{grid-column:1/-1}
   .form{grid-template-columns:1fr}
+  .c-pol{display:none}
   .f-foot .btn{width:100%}
   .ft{grid-template-columns:1fr;gap:26px}
   .van .mini{left:8px;bottom:-22px}
@@ -378,7 +402,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 0 24px}
 <div class="xbar">
   <div class="wrap">
     <span>🎄 <b>Christmas &amp; New Year bookings are open!</b> Festive spaces are limited, so book early.</span>
-    <a href="#contact" data-holiday>Book Holiday Care</a>
+    <a href="#cform" data-holiday>Book Holiday Care</a>
   </div>
 </div>
 
@@ -393,10 +417,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 0 24px}
       <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
-      <a href="#contact" class="btn btn-red menu-cta" data-holiday>Book Holiday Care 🎁</a>
+      <a href="#cform" class="btn btn-red menu-cta" data-holiday>Book Holiday Care 🎁</a>
     </nav>
     <div class="nav-r">
-      <a href="#contact" class="btn btn-red" data-holiday>Book Holiday Care</a>
+      <a href="#cform" class="btn btn-red" data-holiday>Book Holiday Care</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -414,7 +438,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 0 24px}
       <p class="sub">Elevating Dog Company 🐾</p>
       <p class="lead">Busy hosting, visiting family or heading away for the holidays? We'll keep your dog walked, happy and loved all festive season, with photo updates so you can enjoy every moment.</p>
       <div class="hero-btns">
-        <a href="#contact" class="btn btn-red" data-holiday>Book Holiday Care 🎁</a>
+        <a href="#cform" class="btn btn-red" data-holiday>Book Holiday Care 🎁</a>
         <a href="#christmas" class="btn btn-line">See Festive Services</a>
       </div>
       <div class="trust">
@@ -455,19 +479,19 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 0 24px}
     <div class="f-grid">
       <article class="f-card reveal">
         <div class="f-img"><img src="images/dogs/dog-08.jpg" alt="Fox red Labrador and black Labrador in the woods" loading="lazy"><span class="when">24 – 26 Dec</span></div>
-        <div class="f-body"><h3>Christmas Walks</h3><p>Cooking the dinner or welcoming guests? We'll take your pup on a festive walk so they come home tired and happy.</p><a href="#contact" data-holiday>Book Christmas walks →</a></div>
+        <div class="f-body"><h3>Christmas Walks</h3><p>Cooking the dinner or welcoming guests? We'll take your pup on a festive walk so they come home tired and happy.</p><a href="#cform" data-holiday>Book Christmas walks →</a></div>
       </article>
       <article class="f-card reveal">
         <div class="f-img"><img src="images/dogs/dog-09.jpg" alt="Two fluffy doodles on a trail" loading="lazy"><span class="when">While you're away</span></div>
-        <div class="f-body"><h3>Holiday Pet Sitting</h3><p>Heading home for the holidays? We'll handle feeding, walks and company, with photo updates while you're gone.</p><a href="#contact" data-holiday>Book pet sitting →</a></div>
+        <div class="f-body"><h3>Holiday Pet Sitting</h3><p>Heading home for the holidays? We'll handle feeding, walks and company, with photo updates while you're gone.</p><a href="#cform" data-holiday>Book pet sitting →</a></div>
       </article>
       <article class="f-card reveal">
         <div class="f-img"><img src="images/dogs/dog-15.jpg" alt="A pack of dogs playing in a big field" loading="lazy"><span class="when">All December</span></div>
-        <div class="f-body"><h3>Festive Pack Walks</h3><p>Social group walks with friendly, well-matched dogs. Burn off the festive energy and make new friends.</p><a href="#contact" data-holiday>Join the pack →</a></div>
+        <div class="f-body"><h3>Festive Pack Walks</h3><p>Social group walks with friendly, well-matched dogs. Burn off the festive energy and make new friends.</p><a href="#cform" data-holiday>Join the pack →</a></div>
       </article>
       <article class="f-card reveal">
         <div class="f-img"><img src="images/dogs/dog-06.jpg" alt="Rottweiler and German Shepherds in a field" loading="lazy"><span class="when">31 Dec – 1 Jan</span></div>
-        <div class="f-body"><h3>New Year Walks</h3><p>A calm, tiring walk earlier in the day helps nervous dogs settle before the fireworks start.</p><a href="#contact" data-holiday>Book New Year walks →</a></div>
+        <div class="f-body"><h3>New Year Walks</h3><p>A calm, tiring walk earlier in the day helps nervous dogs settle before the fireworks start.</p><a href="#cform" data-holiday>Book New Year walks →</a></div>
       </article>
     </div>
   </div>
@@ -487,7 +511,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 0 24px}
       <div class="step reveal"><h3>Free meet &amp; greet</h3><p>New to Hiking Tails? We'll meet you and your dog first so everyone feels comfortable before the festive walks begin.</p></div>
       <div class="step reveal"><h3>Relax &amp; enjoy</h3><p>We take care of the walks while you enjoy the holidays, with photos and updates sent along the way.</p></div>
     </div>
-    <div class="steps-cta reveal"><a href="#contact" class="btn btn-green" data-holiday>Check Festive Availability</a></div>
+    <div class="steps-cta reveal"><a href="#cform" class="btn btn-green" data-holiday>Check Festive Availability</a></div>
   </div>
 </section>
 
@@ -520,7 +544,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 0 24px}
         <li>Reliable and flexible, with extra days added when you need them</li>
         <li>Quick to reply, so planning your holiday cover is easy</li>
       </ul>
-      <a href="#contact" class="btn btn-green" data-holiday>Book Your Holiday Spot</a>
+      <a href="#cform" class="btn btn-green" data-holiday>Book Your Holiday Spot</a>
     </div>
   </div>
 </section>
@@ -660,6 +684,18 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 0 24px}
   <p class="copy">© <span id="yr"></span> Hiking Tails — Aberdeen's Premier Dog Walking Service. Merry Christmas from the pack! 🎄🐾</p>
 </footer>
 
+<!-- BOOKING POP-UP -->
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+  <div class="bk-panel" id="bkPanel">
+    <div class="bk-head camo">
+      <h3 id="bkTitle">🎄 Book Your Dog's Holiday Care</h3>
+      <p>Tell us your dates and a little about your dog. It only takes a minute.</p>
+      <button class="bk-x" id="bkClose" aria-label="Close booking form">×</button>
+    </div>
+    <div id="bkSlot"></div>
+  </div>
+</div>
+
 <!-- LIGHTBOX -->
 <div class="lb" id="lb" role="dialog" aria-label="Photo"><button aria-label="Close photo" id="lbClose">×</button><img id="lbImg" alt=""></div>
 
@@ -701,11 +737,25 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   m.querySelectorAll('a').forEach(function(a){a.onclick=function(){set(false)}});
 })();
 
-/* holiday buttons preselect form */
-document.querySelectorAll('[data-holiday]').forEach(function(a){
-  a.addEventListener('click',function(){var t=a.textContent.toLowerCase(),s=document.getElementById('f-service');
-    if(t.indexOf('sitting')>-1)s.selectedIndex=1;else if(t.indexOf('pack')>-1)s.selectedIndex=2;else if(t.indexOf('new year')>-1)s.selectedIndex=3;else s.selectedIndex=0;});
-});
+/* booking buttons -> open the form in a pop-up (no scrolling) */
+(function(){
+  var bk=document.getElementById('bk'),slot=document.getElementById('bkSlot'),form=document.getElementById('cform'),
+      home=document.createComment('form-home'),last=null;
+  form.parentNode.insertBefore(home,form);
+  function pick(t){var s=document.getElementById('f-service');t=t.toLowerCase();
+    if(t.indexOf('sitting')>-1)s.selectedIndex=1;else if(t.indexOf('pack')>-1)s.selectedIndex=2;else if(t.indexOf('new year')>-1)s.selectedIndex=3;else s.selectedIndex=0;}
+  function open(btn){last=btn;pick(btn.textContent);document.getElementById('fmsg').classList.remove('on');
+    slot.appendChild(form);bk.classList.add('on');document.body.classList.add('bk-open');
+    document.getElementById('bkPanel').scrollTop=0;
+    if(innerWidth>640)setTimeout(function(){document.getElementById('f-name').focus()},250);}
+  function close(){bk.classList.remove('on');document.body.classList.remove('bk-open');home.parentNode.insertBefore(form,home.nextSibling);if(last&&innerWidth>640)last.focus();}
+  document.querySelectorAll('[data-holiday]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();open(a);});
+  });
+  document.getElementById('bkClose').onclick=close;
+  bk.addEventListener('click',function(e){if(e.target===bk)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bk.classList.contains('on'))close();});
+})();
 
 /* snow */
 document.querySelectorAll('[data-snow]').forEach(function(box){
