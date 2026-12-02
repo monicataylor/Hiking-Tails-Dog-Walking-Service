@@ -121,6 +121,10 @@ header{position:sticky;top:0;z-index:60;background:#fff;box-shadow:0 2px 18px rg
 .cd div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;min-width:70px;padding:8px 10px;text-align:center}
 .cd b{display:block;font-family:'Josefin Sans',sans-serif;font-size:26px;color:var(--gold);line-height:1.1}
 .cd span{font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.75}
+.cd b{font-variant-numeric:tabular-nums}
+.cd b.tick{animation:tk .45s ease}
+@keyframes tk{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.cd .sec{background:rgba(163,38,42,.35);border-color:rgba(217,178,95,.5)}
 
 /* festive services */
 .f-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
@@ -368,7 +372,8 @@ body.bk-open{overflow:hidden}
   .badge small{font-size:9.5px}
   .hero-btns .btn{width:100%}
   .trust{gap:8px 16px;font-size:13px}
-  .cd div{min-width:62px}
+  .cd div{min-width:58px;padding:7px 6px}
+  .cd{gap:8px}
   .cd b{font-size:22px}
   .f-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto;gap:16px}
   .f-img{width:40%;max-width:170px}
@@ -464,6 +469,7 @@ body.bk-open{overflow:hidden}
       <div><b id="cd-d">0</b><span>Days</span></div>
       <div><b id="cd-h">0</b><span>Hours</span></div>
       <div><b id="cd-m">0</b><span>Mins</span></div>
+      <div class="sec"><b id="cd-s">00</b><span>Secs</span></div>
     </div>
   </div>
 </div>
@@ -765,19 +771,23 @@ document.querySelectorAll('[data-snow]').forEach(function(box){
     f.style.animationDuration=(9+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*15)+'s';box.appendChild(f);}
 });
 
-/* countdown */
+/* countdown — ticks every second */
 (function(){
+  var el={d:document.getElementById('cd-d'),h:document.getElementById('cd-h'),m:document.getElementById('cd-m'),s:document.getElementById('cd-s')},title=document.getElementById('cdTitle'),lastName='';
+  function pad(n){return n<10?'0'+n:''+n}
+  function set(node,val){if(node.textContent!==val){node.textContent=val;node.classList.remove('tick');void node.offsetWidth;node.classList.add('tick');}}
   function tick(){
     var n=new Date(),y=n.getFullYear(),t=new Date(y,11,25),name='Christmas';
-    if(n.getMonth()===11&&n.getDate()>=25){t=new Date(y+1,0,1);name='New Year';}
-    else if(n.getMonth()<10){t=new Date(y,11,25);}
-    var ms=t-n;if(ms<0)ms=0;
-    document.getElementById('cdTitle').innerHTML=(name==='Christmas'?'🎅':'🎆')+' Countdown to <span>'+name+'</span>: book your dates before they\'re gone';
-    document.getElementById('cd-d').textContent=Math.floor(ms/864e5);
-    document.getElementById('cd-h').textContent=Math.floor(ms%864e5/36e5);
-    document.getElementById('cd-m').textContent=Math.floor(ms%36e5/6e4);
+    if(n>=t){t=new Date(y+1,0,1);name='New Year';}
+    var sec=Math.floor(Math.max(0,t-n)/1000);
+    if(name!==lastName){lastName=name;title.innerHTML=(name==='Christmas'?'🎅':'🎆')+' Countdown to <span>'+name+'</span>: book your dates before they&rsquo;re gone';}
+    set(el.d,''+Math.floor(sec/86400));
+    set(el.h,pad(Math.floor(sec%86400/3600)));
+    set(el.m,pad(Math.floor(sec%3600/60)));
+    set(el.s,pad(sec%60));
   }
-  tick();setInterval(tick,30000);
+  tick();
+  setTimeout(function(){tick();setInterval(tick,1000)},1000-new Date().getMilliseconds());
 })();
 
 /* pack carousel */
