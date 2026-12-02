@@ -150,10 +150,20 @@ header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 18px rg
 .orbit .main{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:180px;height:180px;border-radius:50%;padding:14px;border:1px solid #eee}
 .orbit .main::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px solid #f3f3f3}
 .orbit .main img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.quote{max-width:640px;margin:0 auto;font-size:16px;min-height:52px}
 .who{margin-top:14px;color:var(--dark);font-weight:500}
-.stars{color:var(--orange);letter-spacing:4px;font-size:18px}
-.stars .off{color:#f5d9b0}
+
+.orbit .av{display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px}
+.orbit .av.on{transform:scale(1.25);box-shadow:0 0 0 3px var(--orange)}
+.main-in{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#f7931e,#f26b1d);display:grid;place-items:center;color:#fff;font-size:52px;font-weight:600;letter-spacing:1px;transition:.3s}
+.quote-wrap{max-width:700px;margin:0 auto}
+.quote{font-size:17px;line-height:1.7;min-height:110px;transition:opacity .3s}
+.quote::before{content:"\201C";display:block;font-size:56px;line-height:.6;color:var(--orange);font-family:Georgia,serif;margin-bottom:10px}
+.fb-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-top:4px}
+.t-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px}
+.dots{display:flex;gap:8px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:#ddd;cursor:pointer;padding:0}
+.dots button.on{background:var(--orange);width:24px;border-radius:6px}
+.all-reviews{display:inline-block;margin-top:18px;color:var(--orange);font-weight:500;font-size:15px}
 
 /* cta */
 .cta{position:relative;margin:70px auto 30px;background:linear-gradient(90deg,#f26b1d,#f7931e 55%,#fbb41f);border-radius:12px;padding:30px 30px 30px 260px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;min-height:130px;justify-content:center;overflow:visible}
@@ -296,7 +306,7 @@ footer{border-top:1px solid #f0f0f0;padding:60px 0 20px}
     <div class="hero-img reveal">
       <div class="blob-teal"></div>
       <div class="photo"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1000&q=80" alt="Happy dog ready for a walk"></div>
-      <div class="hero-tag"><i>🐾</i>Daily walks &amp;<br>trail adventures</div>
+      <div class="hero-tag"><i>🐾</i>"Happy owner &amp;<br>happy dogs" — Lesley G.</div>
     </div>
   </div>
 </section>
@@ -400,22 +410,21 @@ footer{border-top:1px solid #f0f0f0;padding:60px 0 20px}
 <!-- TESTIMONIALS -->
 <section class="wrap testi" id="reviews">
   <h2>What Our Clients Say</h2>
-  <p class="sub">Our clients send us bunches of smiles (and muddy paws) after every walk.</p>
+  <p class="sub">Real recommendations from Aberdeen dog owners on our Facebook page.</p>
   <div class="orbit" id="orbit">
-    <div class="av" style="left:2%;top:8%;width:38px;height:38px" data-i="1"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt=""></div>
-    <div class="av hide-sm" style="left:18%;top:22%;width:28px;height:28px" data-i="2"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt=""></div>
-    <div class="av" style="left:9%;top:58%;width:38px;height:38px" data-i="3"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80" alt=""></div>
-    <div class="av hide-sm" style="left:20%;top:80%;width:40px;height:40px" data-i="4"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80" alt=""></div>
-    <div class="av" style="right:2%;top:2%;width:44px;height:44px" data-i="5"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt=""></div>
-    <div class="av hide-sm" style="right:20%;top:28%;width:42px;height:42px" data-i="6"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt=""></div>
-    <div class="av" style="right:10%;top:56%;width:28px;height:28px" data-i="7"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80" alt=""></div>
-    <div class="av hide-sm" style="right:22%;top:84%;width:34px;height:34px" data-i="8"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt=""></div>
-    <div class="main"><img id="mainAv" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" alt="Client"></div>
+    <div class="main"><div class="main-in" id="mainAv">MM</div></div>
   </div>
-  <!-- Replace with a real client review -->
-  <p class="quote" id="quote">Your client's review goes here — a short story about how much their dog loves walks with Hiking Tails.</p>
-  <p class="who" id="who">Client Name</p>
-  <div class="stars">★★★★★</div>
+  <div class="quote-wrap">
+    <p class="quote" id="quote"></p>
+    <p class="who" id="who"></p>
+    <p class="fb-badge"><svg viewBox="0 0 24 24" width="14" height="14" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg><span id="when"></span></p>
+    <div class="t-nav">
+      <button class="cat-arrow" aria-label="Previous review" onclick="showReview(cur-1,true)">‹</button>
+      <div class="dots" id="dots"></div>
+      <button class="cat-arrow" aria-label="Next review" onclick="showReview(cur+1,true)">›</button>
+    </div>
+    <a class="all-reviews" href="https://www.facebook.com/profile.php?id=100095321087247&sk=reviews" target="_blank" rel="noopener">Read all reviews on Facebook →</a>
+  </div>
 </section>
 
 <!-- CTA -->
@@ -578,13 +587,31 @@ document.querySelectorAll('.cat').forEach(function(c){
     c.classList.add('active');document.getElementById('catDetail').textContent=c.dataset.d;
   });
 });
-// testimonial avatars swap into center
-document.querySelectorAll('.orbit .av').forEach(function(a){
-  a.addEventListener('click',function(){
-    var src=a.querySelector('img').src.replace('w=120','w=400');
-    document.getElementById('mainAv').src=src;
+// testimonials (real Facebook recommendations)
+var REVIEWS=[["Meg Mary", "March 2025", "I cannot fault Hiking Tails at all. They are always quick to reply and are amazing at what they do. Mila has loved her time walking with Sam, she is amazing! 10/10, recommend to anyone looking for a safe and experienced dog walking service!"], ["Grant Clark", "November 2024", "My Frenchie Odin has been with Alana for a weekly dog walk almost a year now and I can't recommend the service highly enough. Not only is it a godsend to get a relaxed dog back after a long walk but Alana goes the extra mile with Odin to try to integrate him with the pack which has without doubt made him more comfortable with other dogs. Odin is highly excitable but none more so when he hears Alana at the door 😂 Thank you Hiking Tails!"], ["Molly Anna Warwick", "September 2024", "Having just got our first puppy we really wanted to make sure we found someone that we were comfortable with, and that we'd know would love our Abby as much as we do and we've definitely found that 🥰 Alana also takes the time to update me on how Abby has been for each of her walks, along with photos and voice messages which is fantastic and so lovely to receive whilst I'm at work! Couldn't recommend enough!"], ["Denise Milne", "February 2025", "My Milo has been with Alana for almost a month now and it's been the best move I ever made for my boy, he's a changed boy for sure. I would be lost without Hiking Tails Dog Walking Service. From the first meet until now nothing is a problem for Alana when it comes to helping me out with Milo. He is one happy boy playing with his new friends 🐾"], ["Amy Ogungbemi", "Facebook", "My dog Ife loves going for walks with Alana at Hiking Tails and her doggy friends. Ife is so happy when she sees Alana. I love seeing the photos and videos of the dogs on their walks. Would recommend!"], ["Lesley Gordon", "November 2024", "I have 2 dogs that Alana takes out twice a week. She is very reliable and also helpful if I need to add extra days some weeks or change days to help me out. Happy owner & happy dogs 🐕"], ["Stephanie Grant", "Facebook", "Not been with these guys long, but our dogs are so happy, the team are great, definitely recommend!"]];
+var POS=[["left:2%;top:8%", 42], ["left:18%;top:24%", 34], ["left:9%;top:58%", 40], ["left:20%;top:82%", 36], ["right:2%;top:4%", 44], ["right:20%;top:28%", 40], ["right:10%;top:60%", 36]], COLORS=["#f7931e", "#173f45", "#4fc3e8", "#f2552c", "#2f9e63", "#fbbd2e", "#8e6cd8"], cur=0, rTimer;
+function initials(n){return n.split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase();}
+(function(){
+  var orbit=document.getElementById('orbit'),dots=document.getElementById('dots');
+  REVIEWS.forEach(function(r,i){
+    var a=document.createElement('button');a.className='av'+(i%2?' hide-sm':'');a.setAttribute('aria-label','Review from '+r[0]);
+    a.style.cssText=POS[i][0]+';width:'+POS[i][1]+'px;height:'+POS[i][1]+'px;background:'+COLORS[i];
+    a.textContent=initials(r[0]);a.onclick=function(){showReview(i,true)};orbit.appendChild(a);
+    var d=document.createElement('button');d.setAttribute('aria-label','Show review '+(i+1));d.onclick=function(){showReview(i,true)};dots.appendChild(d);
   });
-});
+  showReview(0);
+})();
+function showReview(i,user){
+  var n=REVIEWS.length;cur=(i+n)%n;var r=REVIEWS[cur];
+  var q=document.getElementById('quote');q.style.opacity=0;
+  setTimeout(function(){q.textContent=r[2];q.style.opacity=1},200);
+  document.getElementById('who').textContent=r[0];
+  document.getElementById('when').textContent='Recommends Hiking Tails'+(r[1]!=='Facebook'?' · '+r[1]:'');
+  var m=document.getElementById('mainAv');m.textContent=initials(r[0]);m.style.background='linear-gradient(135deg,'+COLORS[cur]+',#f26b1d)';
+  document.querySelectorAll('.orbit .av').forEach(function(a,k){a.classList.toggle('on',k===cur)});
+  document.querySelectorAll('#dots button').forEach(function(d,k){d.classList.toggle('on',k===cur)});
+  clearInterval(rTimer);rTimer=setInterval(function(){showReview(cur+1)},8000);
+}
 // close mobile menu on click
 document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')})});
 // reveal on scroll

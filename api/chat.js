@@ -15,6 +15,7 @@ What Hiking Tails offers:
 - Puppy & senior visits: short drop-ins for potty breaks, play, fresh water and cuddles.
 - Pet sitting: feeding, walks and company while owners are away.
 - Leash training: good leash manners built into every outing.
+- Clients on Facebook mention walkers Alana and Sam, pack/group walks (e.g. in the Aberdeen area), and updates with photos, videos and voice messages.
 - Every walk includes a photo update. Dogs are always leashed and kept safe.
 - Walking hours: Monday–Saturday 7am–7pm, Sunday by appointment. Same-week booking and flexible schedules.
 - New clients can book a free meet & greet before the first walk.
